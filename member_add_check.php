@@ -10,12 +10,12 @@
 <?php
 
 $name = $_POST['name'] ?? '';
-$password = $_POST['password'] ?? '';
+$pass = $_POST['pass'] ?? '';
 $email = $_POST['email'] ?? '';
 $address = $_POST['address'] ?? '';
 
 $name = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-$password = htmlspecialchars($password, ENT_QUOTES, 'UTF-8');
+$pass = htmlspecialchars($pass, ENT_QUOTES, 'UTF-8');
 $email = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
 $address = htmlspecialchars($address, ENT_QUOTES, 'UTF-8');
 
@@ -30,11 +30,11 @@ if ($name == '') {
 }
 
 // パスワードのチェック
-if ($password == '') {
+if ($pass == '') {
     print 'パスワードが入力されていません。<br>';
 } else {
     print 'パスワード：';
-    print $password;
+    print $pass;
     print '<br>';
 }
 
@@ -57,7 +57,7 @@ if ($address == '') {
 }
 
 // 未入力項目がある場合
-if ($name == '' || $password == '' || $email == '' || $address == '') {
+if ($name == '' || $pass == '' || $email == '' || $address == '') {
 
     print '<form>';
     print '<input type="button" onclick="history.back()" value="戻る">';
@@ -68,7 +68,7 @@ if ($name == '' || $password == '' || $email == '' || $address == '') {
     print '<form method="post" action="member_add_done.php">';
 
     print '<input name="name" type="hidden" value="'.$name.'">';
-    print '<input name="password" type="hidden" value="'.$password.'">';
+    print '<input name="pass" type="hidden" value="'.$pass.'">';
     print '<input name="email" type="hidden" value="'.$email.'">';
     print '<input name="address" type="hidden" value="'.$address.'">';
 
